@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Modern mobile web app capabilities -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mini Golf">
+    <meta name="application-name" content="Mini Golf">
+    
+    <!-- Theme colors for different browsers -->
+    <meta name="theme-color" content="#0f172a">
+    <meta name="msapplication-navbutton-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Mini Golf Scorekeeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Hamburger Menu Button -->
+        <button id="hamburger-menu" class="hamburger-btn">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+        
+        <!-- Side Menu Overlay -->
+        <div id="side-menu-overlay" class="side-menu-overlay"></div>
+        
+        <!-- Side Menu -->
+        <nav id="side-menu" class="side-menu">
+            <div class="side-menu-header">
+                <button id="side-main-menu" class="main-menu-btn">Main Menu</button>
+                <button id="close-side-menu" class="close-btn">×</button>
+            </div>
+            <div class="side-menu-content">
+                <a href="#" id="side-new-game" class="side-menu-item">
+                    <span class="menu-icon"></span>
+                    <span class="menu-text">New Game</span>
+                </a>
+                <a href="#" id="side-continue-game" class="side-menu-item">
+                    <span class="menu-icon"></span>
+                    <span class="menu-text">Continue Game</span>
+                </a>
+                <a href="#" id="side-past-matches" class="side-menu-item">
+                    <span class="menu-icon"></span>
+                    <span class="menu-text">Past Matches</span>
+                </a>
+                <a href="#" id="side-leaderboard" class="side-menu-item">
+                    <span class="menu-icon"></span>
+                    <span class="menu-text">Leaderboard</span>
+                </a>
+                <div class="side-menu-divider"></div>
+                <a href="#" id="side-settings" class="side-menu-item">
+                    <span class="menu-icon"></span>
+                    <span class="menu-text">Settings</span>
+                </a>
+            </div>
+        </nav>
+        
+        <header id="main-header">
+            <h1>Mini Golf Scorekeeper</h1>
+        </header>
+
+        <!-- Main Menu Screen -->
+        <div id="main-menu-screen" class="screen active">
+            <div class="main-menu-container">
+                <div class="app-logo">
+                    <h1>Mini Putt</h1>
+                    <h2>Scorekeeper</h2>
+                </div>
+                
+                <div class="menu-options">
+                    <button id="new-game-btn" class="menu-btn primary">
+                        <div class="btn-text">
+                            <div class="btn-title">New Game</div>
+                        </div>
+                    </button>
+                    
+                    <div class="button-row">
+                        <button id="load-game-btn" class="menu-btn secondary">
+                            <div class="btn-text">
+                                <div class="btn-title">Continue Game</div>
+                            </div>
+                        </button>
+                        
+                        <button id="view-past-matches-btn" class="menu-btn secondary">
+                            <div class="btn-text">
+                                <div class="btn-title">Past Matches</div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <button id="view-leaderboard-btn" class="menu-btn secondary">
+                        <div class="btn-text">
+                            <div class="btn-title">🏆 Leaderboard</div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="app-info">
+                    <p>Track scores quickly</p>
+                    <p>Auto-save games</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Setup Screen -->
+        <div id="setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="setup-header">
+                    <h2>New Game</h2>
+                </div>
+                
+                <div class="game-settings">
+                    <div class="settings-row">
+                        <div class="setting-item full-width">
+                            <label for="game-title">Game Title (Optional):</label>
+                            <input type="text" id="game-title" placeholder="Enter game title (e.g., 'Adventure Golf', 'Family Round')">
+                        </div>
+                    </div>
+                    <div class="settings-row">
+                        <div class="setting-item">
+                            <label for="course-holes">Number of Holes:</label>
+                            <select id="course-holes">
+                                <option value="9" selected>9 Holes</option>
+                                <option value="18">18 Holes</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="scoring-mode">Scoring Mode:</label>
+                            <select id="scoring-mode">
+                                <option value="plus-minus">Plus/Minus (+/-)</option>
+                                <option value="circles" selected>Circle Selection (●●●)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="custom-holes-input" class="custom-holes" style="display: none;">
+                        <label for="custom-holes-number">Enter number of holes:</label>
+                        <input type="number" id="custom-holes-number" min="1" max="50" value="12" placeholder="Enter holes (1-50)">
+                    </div>
+                </div>
+
+                <div class="players-setup">
+                    <h3>Players</h3>
+                    <div id="players-list">
+                        <div class="player-input">
+                            <div class="player-color-circle clickable" data-player="0"></div>
+                            <div class="player-name-input">
+                                <input type="text" placeholder="Player 1" class="player-name-field">
+                                <select class="player-name-dropdown" style="display: none;">
+                                    <option value="">Select previous player...</option>
+                                </select>
+                                <button class="toggle-dropdown-btn" type="button">▼</button>
+                            </div>
+                            <button class="remove-player small-remove" style="display:none;">×</button>
+                            <div class="color-picker" style="display:none;">
+                                <div class="color-controls">
+                                    <label>Hue:</label>
+                                    <input type="range" class="hue-slider" min="0" max="360" value="0">
+                                    <label>Brightness:</label>
+                                    <input type="range" class="brightness-slider" min="30" max="100" value="70">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="player-input">
+                            <div class="player-color-circle clickable" data-player="1"></div>
+                            <div class="player-name-input">
+                                <input type="text" placeholder="Player 2" class="player-name-field">
+                                <select class="player-name-dropdown" style="display: none;">
+                                    <option value="">Select previous player...</option>
+                                </select>
+                                <button class="toggle-dropdown-btn" type="button">▼</button>
+                            </div>
+                            <button class="remove-player small-remove">×</button>
+                            <div class="color-picker" style="display:none;">
+                                <div class="color-controls">
+                                    <label>Hue:</label>
+                                    <input type="range" class="hue-slider" min="0" max="360" value="240">
+                                    <label>Brightness:</label>
+                                    <input type="range" class="brightness-slider" min="30" max="100" value="70">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="add-player" class="btn secondary">Add Player</button>
+                </div>
+
+                <button id="start-game" class="btn primary">Start Game</button>
+            </div>
+        </div>
+
+        <!-- Player Panels Screen -->
+        <div id="player-panels-screen" class="screen">
+            <div class="panels-header">
+                <div class="header-row-bottom">
+                    <div class="hole-section">
+                        <div class="current-hole">
+                            Hole <span id="panels-hole-number">1</span> of <span id="panels-total-holes">18</span>
+                        </div>
+                        <div class="controls-row">
+                            <div class="scoring-mode-toggle">
+                                <button id="toggle-plus-minus" class="mode-btn active" title="Plus/Minus Mode">+/-</button>
+                                <button id="toggle-circles" class="mode-btn" title="Circle Selection Mode">●●●</button>
+                            </div>
+                            <button id="view-scorecard" class="btn primary scorecard-btn">Scorecard</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-panels-container">
+                <div id="player-panels" class="player-panels">
+                    <!-- Player panels will be populated here -->
+                </div>
+                <div class="edit-button-container">
+                    <button id="back-to-setup-from-panels" class="btn secondary edit-btn">Edit Game</button>
+                </div>
+            </div>
+            
+            <div class="game-summary-panels" id="game-summary-panels" style="display: none;">
+                <h2>Game Complete!</h2>
+                <div id="final-scores-panels">
+                    <!-- Final scores will be populated here -->
+                </div>
+                <div class="game-actions">
+                    <button id="new-game-from-panels" class="btn primary">New Game</button>
+                    <button id="save-final-game-panels" class="btn secondary">Save Results</button>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation for Player Panels Screen -->
+            <nav class="bottom-nav">
+                <button id="prev-hole-panels" class="nav-btn">← Previous Hole</button>
+                <button id="next-hole-panels" class="nav-btn">Next Hole →</button>
+            </nav>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <h2>Game Settings</h2>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="setting-section">
+                        <div class="setting-group">
+                            <label for="default-holes">Default Number of Holes:</label>
+                            <select id="default-holes">
+                                <option value="9" selected>9 Holes</option>
+                                <option value="18">18 Holes</option>
+                                <option value="custom">Custom (Last Used)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <div class="setting-group">
+                            <label for="max-strokes">Maximum Strokes Per Hole:</label>
+                            <select id="max-strokes">
+                                <option value="6" selected>6 Strokes</option>
+                                <option value="7">7 Strokes</option>
+                                <option value="8">8 Strokes</option>
+                            </select>
+                            <p class="setting-description">Sets the maximum score that can be recorded for any single hole</p>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h3>Data Settings</h3>
+                        <div class="setting-group">
+                            <button id="clear-all-data" class="btn secondary danger">Clear All Saved Games</button>
+                            <p class="setting-description">Warning: This will permanently delete all saved games and history</p>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-section">
+                        <h3>About</h3>
+                        <div class="about-info">
+                            <p><strong>Mini Putt Scorekeeper</strong></p>
+                            <p>Version 1.0</p>
+                            <p>WorkInProgress</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen (Scorecard View) -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="scorecard-title">
+                    <h2>Scorecard</h2>
+                    <span class="total-holes-display"><span id="total-holes">18</span> Holes</span>
+                </div>
+            </div>
+
+            <div class="scorecard">
+                <!-- Will be populated dynamically with proper row structure -->
+            </div>
+
+            <div class="game-summary" id="game-summary" style="display: none;">
+                <h2>🏆 Game Complete!</h2>
+                <div id="final-scores">
+                    <!-- Final scores will be populated here -->
+                </div>
+                <div class="game-actions">
+                    <button id="new-game" class="btn primary">New Game</button>
+                    <button id="save-final-game" class="btn secondary">Save Results</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Game Complete Screen -->
+        <div id="game-complete-screen" class="screen">
+            <div class="game-complete-container">
+                <div class="trophy-header">
+                    <div class="trophy-icon">🏆</div>
+                    <h1>Game Complete!</h1>
+                    <p class="game-date">Game finished on <span id="completion-date"></span></p>
+                </div>
+                
+                <div class="leaderboard">
+                    <h2>Final Leaderboard</h2>
+                    <div id="final-leaderboard">
+                        <!-- Final rankings will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Holes:</span>
+                        <span class="stat-value" id="stats-holes">18</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Players:</span>
+                        <span class="stat-value" id="stats-players">2</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Scoring Mode:</span>
+                        <span class="stat-value" id="stats-scoring-mode">Plus/Minus</span>
+                    </div>
+                </div>
+                
+                <div class="game-complete-actions">
+                    <button id="save-and-new-game" class="btn primary">🎯 New Game</button>
+                    <button id="view-detailed-scorecard" class="btn secondary">📊 View Scorecard</button>
+                    <button id="back-to-main-from-complete" class="btn secondary">🏠 Main Menu</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saved Games Management Screen -->
+        <div id="saved-games-screen" class="screen">
+            <div class="saved-games-header">
+                <h2>Saved Games</h2>
+            </div>
+            <div class="saved-games-content">
+                <div class="empty-state" id="no-saved-games" style="display: none;">
+                    <h3>No Saved Games</h3>
+                    <p>Start a new game to see it here!</p>
+                    <button class="btn primary" onclick="app.showScreen('setup-screen')">Start New Game</button>
+                </div>
+                
+                <!-- In-Progress Games Section -->
+                <div id="in-progress-section" class="games-section" style="display: none;">
+                    <div class="section-header">
+                        <h3>Continue Playing</h3>
+                    </div>
+                    <div id="in-progress-games">
+                        <!-- In-progress games will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Past Matches Screen -->
+        <div id="past-matches-screen" class="screen">
+            <div class="past-matches-header">
+                <h2>Past Matches</h2>
+            </div>
+            <div class="past-matches-content">
+                <div id="past-matches-list">
+                    <!-- Past matches will be populated here -->
+                </div>
+                <div class="empty-matches" id="no-past-matches" style="display: none;">
+                    <h3>No Past Matches</h3>
+                    <p>Complete some games to see your match history!</p>
+                    <button class="btn primary" onclick="app.showScreen('setup-screen')">Start New Game</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="leaderboard-header">
+                <h2>🏆 Player Leaderboard</h2>
+            </div>
+            <div class="leaderboard-content">
+                <div class="empty-leaderboard" id="no-leaderboard-data" style="display: none;">
+                    <h3>No Player Data</h3>
+                    <p>Complete some games to see player statistics!</p>
+                    <button class="btn primary" onclick="app.showScreen('setup-screen')">Start New Game</button>
+                </div>
+                
+                <!-- Top 3 Players Section -->
+                <div class="top-players-section" id="top-players-section" style="display: none;">
+                    <div id="top-3-stats" class="top-3-stats">
+                        <!-- Top 3 players will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- Individual Player Lookup Section -->
+                <div class="player-lookup-section" id="player-lookup-section" style="display: none;">
+                    <h3 class="section-title">View Player Stats</h3>
+                    <div class="player-selector">
+                        <select id="player-dropdown" class="player-dropdown-select">
+                            <option value="">Select a player...</option>
+                        </select>
+                    </div>
+                    <div id="selected-player-stats" class="selected-player-stats" style="display: none;">
+                        <!-- Selected player stats will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
